@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleep Habits</title>
+
+    <style>
+
+        /* =========================
+           GLOBAL SETTINGS
+        ========================= */
+
+        :root {
+            --background: #0b1220;
+            --surface: #142132;
+            --surface-light: #192b40;
+            --border: #293c50;
+            --accent: #65b5b5;
+            --text: #e6edf5;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        section {
+            scroll-margin-top: 110px;
+        }
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 18, 32, 0.90);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* =========================
+           MAIN PAGE
+        ========================= */
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 30px;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 400px;
+            padding: 60px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    #244459,
+                    transparent 65%
+                ),
+                linear-gradient(
+                    135deg,
+                    #15283c,
+                    #101a29
+                );
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            min-height: 200px;
+        }
+
+        .hero-image {
+            min-height: 240px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* =========================
+           SECTION HEADINGS
+        ========================= */
+
+        .section-heading {
+            margin-top: 65px;
+            margin-bottom: 20px;
+            min-height: 30px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           THREE COLUMN CARDS
+        ========================= */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            min-height: 250px;
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            transition:
+                transform 0.25s,
+                border-color 0.25s,
+                box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px
+                rgba(0, 0, 0, 0.2);
+        }
+
+        /* =========================
+           TWO COLUMN SECTION
+        ========================= */
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .content-box {
+            min-height: 350px;
+            padding: 35px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        /* =========================
+           FULL WIDTH SECTION
+        ========================= */
+
+        .wide-box {
+            min-height: 300px;
+            padding: 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        /* =========================
+           CHECKLIST SECTION
+        ========================= */
+
+        .checklist-box {
+            padding: 40px;
+            background: linear-gradient(
+                135deg,
+                #142c37,
+                #142132
+            );
+            border: 1px solid #305359;
+            border-radius: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid
+                rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checklist-item input:checked + span {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+            display: inline-block;
+            background: var(--accent);
+            color: #0b1220;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #8bd1d1;
+        }
+
+        /* =========================
+           REFERENCES
+        ========================= */
+
+        .references {
+            min-height: 150px;
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .references a {
+            color: var(--accent);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            margin-top: 50px;
+            padding: 35px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+            min-height: 100px;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVENESS
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            main {
+                padding: 25px 18px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .wide-box,
+            .content-box,
+            .checklist-box {
+                padding: 25px;
+            }
+
+            section {
+                scroll-margin-top: 150px;
+            }
+        }
+
+        /* =========================
+           PRINTABLE CHECKLIST
+        ========================= */
+
+        @media print {
+
+            header,
+            footer,
+            main > section:not(#checklist) {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            main {
+                padding: 0;
+            }
+
+            .checklist-box {
+                background: white;
+                color: black;
+                border: none;
+            }
+
+            .checklist-item {
+                border-bottom: 1px solid #ccc;
+            }
+
+            p {
+                color: black;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                <!-- Website name -->
+            </div>
+
+            <div class="nav-links">
+                <a href="#home"></a>
+                <a href="#overview"></a>
+                <a href="#strategies"></a>
+                <a href="#checklist"></a>
+                <a href="#sources"></a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <!-- Main title -->
+                <h1></h1>
+
+                <!-- Introductory paragraph -->
+                <p></p>
+
+            </div>
+
+            <div class="hero-image">
+
+                <!-- Insert main image here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- THREE INFORMATION CARDS -->
+
+        <section id="overview">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TWO COLUMN INFORMATION SECTION -->
+
+        <section id="strategies">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="two-column">
+
+                <div class="content-box">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+                <div class="content-box">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FULL WIDTH INFORMATION SECTION -->
+
+        <section id="schedule">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="wide-box">
+
+                <h3></h3>
+                <p></p>
+
+                <!-- Insert schedule, table, or graphic -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ADDITIONAL INFORMATION CARDS -->
+
+        <section id="additional-information">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+                <div class="card">
+                    <h3></h3>
+                    <p></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE CHECKLIST -->
+
+        <section id="checklist">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="checklist-box">
+
+                <h3></h3>
+                <p></p>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 1">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 2">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 3">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 4">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 5">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 6">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 7">
+                    <span></span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" aria-label="Checklist item 8">
+                    <span></span>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFERENCES -->
+
+        <section id="sources">
+
+            <h2 class="section-heading"></h2>
+
+            <div class="references">
+
+                <!-- Insert references here -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <!-- Insert footer information here -->
+
+    </footer>
+
+</body>
+
+</html>
